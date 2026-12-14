@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pachia Yang · Coming soon</title>
+<meta name="description" content="My UGC portfolio is blooming. Coming soon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,100;1,9..144,300..700,100&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --rose: #EDBFB7;
+    --petal: #FBEEEA;
+    --berry: #8C4A56;
+    --plum: #4A2B33;
+    --butter: #F4DDA8;
+    --display: "Fraunces", Georgia, serif;
+    --body: "Figtree", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--rose);
+    color: var(--plum);
+    font-family: var(--body);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  :focus-visible { outline: 3px solid var(--berry); outline-offset: 3px; border-radius: 6px; }
+
+  #petals { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+  main {
+    position: relative; z-index: 1;
+    min-height: 100svh;
+    display: grid; place-items: center;
+    padding: 32px 24px;
+    text-align: center;
+  }
+  .content { max-width: 640px; }
+
+  .bloom { width: 84px; height: 84px; color: var(--berry); margin: 0 auto 28px; animation: spin 40s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  h1 {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(3.4rem, 12vw, 7.5rem);
+    line-height: .98;
+    letter-spacing: -0.025em;
+    font-variation-settings: "SOFT" 100, "opsz" 144;
+    margin-bottom: 24px;
+  }
+  h1 em { font-style: italic; font-weight: 400; color: var(--berry); }
+
+  p { max-width: 42ch; margin: 0 auto; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bloom { animation: none; }
+  }
+</style>
+</head>
+
+<body>
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<main>
+  <div class="content">
+    <svg class="bloom" viewBox="0 0 100 100" aria-hidden="true">
+      <g fill="currentColor">
+        <ellipse cx="50" cy="23" rx="14" ry="22"/>
+        <ellipse cx="50" cy="23" rx="14" ry="22" transform="rotate(72 50 50)"/>
+        <ellipse cx="50" cy="23" rx="14" ry="22" transform="rotate(144 50 50)"/>
+        <ellipse cx="50" cy="23" rx="14" ry="22" transform="rotate(216 50 50)"/>
+        <ellipse cx="50" cy="23" rx="14" ry="22" transform="rotate(288 50 50)"/>
+      </g>
+      <circle cx="50" cy="50" r="9" fill="#F4DDA8"/>
+    </svg>
+
+    <h1>Coming <em>soon!</em></h1>
+    <p>My UGC portfolio is blooming. Check back soon to see my latest videos.</p>
+  </div>
+</main>
+
+<script>
+  /* Falling petals */
+  (function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const canvas = document.getElementById('petals');
+    const ctx = canvas.getContext('2d');
+    const colors = ['#FBEEEA', '#F7D4CD', '#F2B9B5', '#FFFFFF', '#F6C9C4', '#E9A3A4'];
+    let W, H, dpr, petals = [];
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth; H = window.innerHeight;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.round(Math.min(34, Math.max(14, W / 45)));
+      while (petals.length < count) petals.push(make(true));
+      petals.length = count;
+    }
+
+    function make(randomY) {
+      const size = 9 + Math.random() * 14;
+      return {
+        x: Math.random() * W,
+        y: randomY ? Math.random() * H : -30 - Math.random() * 80,
+        size,
+        vy: 0.35 + Math.random() * 0.55,
+        sway: 22 + Math.random() * 40,
+        swaySpeed: 0.4 + Math.random() * 0.7,
+        phase: Math.random() * Math.PI * 2,
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - .5) * 0.02,
+        flip: Math.random() * Math.PI * 2,
+        flipSpeed: 0.015 + Math.random() * 0.02,
+        color: colors[(Math.random() * colors.length) | 0],
+        alpha: 0.5 + Math.random() * 0.4
+      };
+    }
+
+    function drawPetal(p) {
+      const w = p.size * 0.62 * Math.abs(Math.cos(p.flip)) + p.size * 0.12;
+      const h = p.size;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.globalAlpha = p.alpha;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.moveTo(0, -h / 2);
+      ctx.bezierCurveTo(w, -h / 3, w * 0.9, h / 3, 0, h / 2);
+      ctx.bezierCurveTo(-w * 0.9, h / 3, -w, -h / 3, 0, -h / 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    let last = performance.now();
+    function tick(now) {
+      const dt = Math.min((now - last) / 16.67, 3);
+      last = now;
+      ctx.clearRect(0, 0, W, H);
+      for (let i = 0; i < petals.length; i++) {
+        const p = petals[i];
+        p.y += p.vy * dt;
+        p.phase += 0.012 * p.swaySpeed * dt;
+        p.x += Math.sin(p.phase) * p.sway * 0.012 * dt + 0.12 * dt;
+        p.rot += p.rotSpeed * dt;
+        p.flip += p.flipSpeed * dt;
+        if (p.y > H + 30 || p.x > W + 40) {
+          petals[i] = make(false);
+          petals[i].x = Math.random() * W * 1.1 - W * 0.1;
+        }
+        drawPetal(p);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    requestAnimationFrame(tick);
+  })();
+</script>
+</body>
+</html>
