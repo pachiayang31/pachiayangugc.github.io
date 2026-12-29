@@ -97,10 +97,12 @@
     display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(32px, 5vw, 80px);
     align-items: center;
   }
-  .hero h1 { font-size: clamp(3.2rem, 8.6vw, 7.4rem); margin-bottom: 26px; }
-  .hero h1 em { font-style: italic; font-weight: 400; color: var(--berry); }
+  .hero h2 { font-size: clamp(2.8rem, 6.4vw, 5.6rem); line-height: 1.02; margin-bottom: 26px; }
+  .hero h2 em, .about h1 em { font-style: italic; font-weight: 400; color: var(--berry); }
+  .about h1 { font-size: clamp(3.2rem, 7.4vw, 6.6rem); margin-bottom: 26px; }
   .hero p { max-width: 44ch; font-size: 1.2rem; margin-bottom: 34px; }
-  .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .about .actions { margin-top: 30px; }
 
   .stack { position: relative; height: clamp(380px, 52vw, 560px); }
   .stack .phone {
@@ -172,7 +174,7 @@
   .card span { display: block; margin: 0 4px; opacity: .8; }
 
   /* ---------- About ---------- */
-  #about { background: var(--blush); }
+  #pitch { background: var(--blush); }
   .about { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(32px, 6vw, 90px); align-items: center; }
   .portrait {
     aspect-ratio: 4 / 5; border-radius: 200px 200px 28px 28px;
@@ -357,6 +359,7 @@
     .stack { height: 440px; max-width: 460px; margin: 0 auto; width: 100%; }
     .services, .process { grid-template-columns: 1fr 1fr; }
     .portrait { max-width: 340px; }
+    #top .portrait { max-width: 280px; }
   }
   @media (max-width: 480px) {
     .nav { padding: 6px 8px; gap: 0; }
@@ -404,29 +407,33 @@
     <svg style="color: var(--berry)"><use href="#flower"/></svg><span>Pachia</span>
   </a>
   <a class="link" href="#work">Work</a>
-  <a class="link" href="#about">About</a>
   <a class="link" href="#gallery">Gallery</a>
   <a class="link" href="#services">Services</a>
   <a class="link" href="#contact">Contact</a>
 </nav>
 
 <main>
-  <!-- HERO -->
+  <!-- LANDING (About) -->
   <section id="top">
-    <div class="wrap hero">
+    <div class="wrap about">
+      <div class="portrait">
+        <img src="profilepic.jpg" alt="Portrait of Pachia Yang">
+      </div>
       <div>
-        <h1>Content that feels like a <em>friend's</em> recommendation.</h1>
-        <p>Hi, I'm Pachia Yang. I make UGC videos for beauty, lifestyle, and wellness brands that look natural, sound honest, and get people to tap "add to cart."</p>
+        <h1>Hi, I'm <em>Pachia Yang</em></h1>
+        <p class="lede">I started making videos because I love finding products that actually work and telling people about them.</p>
+        <p class="lede">Now I help brands turn that same energy into content that feels real. No stiff scripts, no overly polished ads, just clear, friendly videos that show your product in everyday life.</p>
+        <ul class="likes">
+          <li>Skincare</li>
+          <li>Makeup</li>
+          <li>Wellness</li>
+          <li>Home and Lifestyle</li>
+          <li>Fashion</li>
+        </ul>
         <div class="actions">
           <a class="btn" href="#work">See my work</a>
           <a class="btn ghost" href="#contact">Work with me</a>
         </div>
-      </div>
-
-      <div class="stack" aria-hidden="true">
-        <div class="phone p1"><svg class="bloom" style="color:#fff"><use href="#flower"/></svg><span class="tag">Unboxing</span></div>
-        <div class="phone p2"><svg class="bloom" style="color:#fff"><use href="#flower"/></svg><span class="tag">Get ready with me</span></div>
-        <div class="phone p3"><svg class="bloom" style="color:#fff"><use href="#flower"/></svg><span class="tag">Product demo</span></div>
       </div>
     </div>
   </section>
@@ -446,6 +453,7 @@
           </button>
         </div>
       </div>
+
       <div class="carousel" id="carousel" role="region" aria-label="Recent work videos">
         <button class="card" data-video="AxisYSkincare.mp4" data-poster="" style="--c1:#F6C9C4;--c2:#FBEEEA">
           <div class="thumb"><video src="AxisYSkincare.mp4#t=0.5" preload="metadata" muted playsinline tabindex="-1" aria-hidden="true"></video><span class="play"></span></div>
@@ -459,6 +467,14 @@
           <div class="thumb"><video src="unboxing1.mp4#t=0.5" preload="metadata" muted playsinline tabindex="-1" aria-hidden="true"></video><span class="play"></span></div>
           <h3>Unboxing T1 Signature Bundle</h3><span>Unboxing</span>
         </button>
+        <button class="card" data-video="FaceMaskBin.mp4" data-poster="" style="--c1:#F9D6D0;--c2:#E7A7A5">
+          <div class="thumb"><video src="FaceMaskBin.mp4#t=0.5" preload="metadata" muted playsinline tabindex="-1" aria-hidden="true"></video><span class="play"></span></div>
+          <h3>Let's Organize - Face Masks</h3><span>Skincare · Organization</span>
+        </button>
+        <button class="card" data-video="AesturaSkincare.mp4" data-poster="" style="--c1:#D6E6EA;--c2:#B5CFD6">
+          <div class="thumb"><video src="AesturaSkincare.mp4#t=0.5" preload="metadata" muted playsinline tabindex="-1" aria-hidden="true"></video><span class="play"></span></div>
+          <h3>Product Review - Atobarrier</h3><span>Skincare · Review</span>
+        </button>
         <button class="card" disabled data-soon data-video="" data-poster="" style="--c1:#E6DDF0;--c2:#C9BEDC">
           <div class="thumb"><svg class="bloom" style="color:#fff"><use href="#flower"/></svg><span class="soon-text">Coming soon!</span></div>
         </button>
@@ -466,23 +482,21 @@
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="wrap about">
-      <div class="portrait">
-        <img src="profilepic.jpg" alt="Portrait of Pachia Yang">
-      </div>
+  <!-- PITCH -->
+  <section id="pitch">
+    <div class="wrap hero">
       <div>
-        <h2>Hi, I'm Pachia Yang</h2>
-        <p class="lede">I started making videos because I love finding products that actually work and telling people about them.</p>
-        <p class="lede">Now I help brands turn that same energy into content that feels real. No stiff scripts, no overly polished ads, just clear, friendly videos that show your product in everyday life.</p>
-        <ul class="likes">
-          <li>Skincare</li>
-          <li>Makeup</li>
-          <li>Wellness</li>
-          <li>Home and Lifestyle</li>
-          <li>Fashion</li>
-        </ul>
+        <h2>Content that feels like a <em>friend's</em> recommendation.</h2>
+        <p>I make UGC videos for beauty, lifestyle, and wellness brands that look natural, sound honest, and get people to tap "add to cart."</p>
+        <div class="actions">
+          <a class="btn" href="#contact">Work with me</a>
+        </div>
+      </div>
+
+      <div class="stack" aria-hidden="true">
+        <div class="phone p1"><svg class="bloom" style="color:#fff"><use href="#flower"/></svg><span class="tag">Unboxing</span></div>
+        <div class="phone p2"><svg class="bloom" style="color:#fff"><use href="#flower"/></svg><span class="tag">Get ready with me</span></div>
+        <div class="phone p3"><svg class="bloom" style="color:#fff"><use href="#flower"/></svg><span class="tag">Product demo</span></div>
       </div>
     </div>
   </section>
@@ -492,6 +506,7 @@
     <div class="wrap">
       <h2>Camera roll</h2>
       <p class="lede">The photos I couldn't leave out.</p>
+      
       <ul class="gallery">
         <li>
           <figure class="polaroid">
@@ -524,7 +539,7 @@
   <!-- SERVICES -->
   <section id="services">
     <div class="wrap">
-      <h2>What I make</h2>
+      <h2>My workflow</h2>
       <p class="lede">Every video is shot vertical, edited for TikTok, Reels, and Shorts, and delivered ready to post or run as an ad.</p>
 
       <div class="services">
@@ -555,10 +570,10 @@
     <div class="wrap">
       <h2>Let's make something lovely</h2>
       <p class="lede">Tell me about your brand and what you have in mind. I reply within two business days.</p>
-      <a class="btn" href="pachiayangugc@gmail.com">Email me</a>
+      <a class="btn" href="mailto:pachiayangugc@gmail.com">Email me</a>
       <div class="socials">
-        <a href="#" target="https://www.tiktok.com/chia_yang31" rel="noopener">TikTok</a>
-        <a href="#" target="https://www.instagram.com/chia_yang/" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@chia_yang31" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.instagram.com/chia_yang/" target="_blank" rel="noopener">Instagram</a>
       </div>
     </div>
   </section>
@@ -679,8 +694,7 @@
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   sections.forEach(s => s && io.observe(s));
-  new IntersectionObserver(([e]) => { if (e.isIntersecting) links.forEach(l => l.classList.remove('active')); })
-    .observe(document.getElementById('top'));
+  ['top', 'pitch'].forEach(id => io.observe(document.getElementById(id))); // no nav link for these, so this just clears the highlight
 
   /* ---------- Carousel arrows ---------- */
   const track = document.getElementById('carousel');
