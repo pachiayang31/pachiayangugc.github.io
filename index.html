@@ -454,8 +454,19 @@
         </div>
       </div>
 
+      <!--
+        HOW TO ADD YOUR OWN CONTENT
+        All cards are currently "Coming soon". To switch one on, delete `disabled data-soon` from its
+        <button> tag, swap the .soon-text span for <span class="play"></span>, and add an <h3>title</h3>
+        and <span>brand</span> after the .thumb div (see the earlier version for the layout).
+        For each card below:
+          data-video="your-video.mp4"   -> plays when the card is tapped
+          data-embed="https://..."      -> or an embed link (TikTok, YouTube, etc.), use the iframe's src
+          data-poster="your-image.jpg"  -> thumbnail shown on the card
+        Replace the title and brand text too. Copy a whole <button class="card"> to add more.
+      -->
       <div class="carousel" id="carousel" role="region" aria-label="Recent work videos">
-        <button class="card" data-video="AxisYSkincare.mp4" data-poster="" style="--c1:#F6C9C4;--c2:#FBEEEA">
+        <button class="card" data-video="AxisYSkincare.mp4" data-embed="https://www.tiktok.com/player/v1/7389109696822512927?embed_from=webapp_share&amp;music_info=1&amp;description=1&amp;autoplay=1&amp;muted=1" data-poster="" style="--c1:#F6C9C4;--c2:#FBEEEA">
           <div class="thumb"><video src="AxisYSkincare.mp4#t=0.5" preload="metadata" muted playsinline tabindex="-1" aria-hidden="true"></video><span class="play"></span></div>
           <h3>Axis-Y skincare</h3><span>Axis-Y · Skincare</span>
         </button>
@@ -482,7 +493,7 @@
     </div>
   </section>
 
-  <!-- PITCH -->
+  <!-- PITCH (the old landing content) -->
   <section id="pitch">
     <div class="wrap hero">
       <div>
@@ -506,7 +517,13 @@
     <div class="wrap">
       <h2>Camera roll</h2>
       <p class="lede">The photos I couldn't leave out.</p>
-      
+
+      <!--
+        HOW TO ADD YOUR OWN PHOTOS
+        In each .shot box below, replace the <svg>...</svg> with:
+          <img src="your-photo.jpg" alt="Describe the photo">
+        Edit the caption between the <figcaption> tags. Copy a whole <li> to add more photos.
+      -->
       <ul class="gallery">
         <li>
           <figure class="polaroid">
